@@ -1,6 +1,6 @@
 [mcp_servers.claude_dms3-chrome-devtools]
 command = "npx"
-args = ["chrome-devtools-mcp@latest"]
+args = ["chrome-devtools-mcp@1.17.0"]
 
 [mcp_servers.exa]
 url = "https://mcp.exa.ai/mcp"
