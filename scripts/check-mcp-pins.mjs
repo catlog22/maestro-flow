@@ -2,8 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const FULL_SEMVER_PKG_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const RUNNERS = new Set(['npx', 'bunx', 'pnpx']);
-const FLAGS_WITH_VALUE = new Set([
-  '-c', '--call',
+const SHARED_FLAGS_WITH_VALUE = new Set([
   '--cache',
   '--userconfig',
   '--registry',
@@ -15,6 +14,11 @@ const FLAGS_WITH_VALUE = new Set([
   '--bun-config',
   '--cwd',
 ]);
+const RUNNER_FLAGS_WITH_VALUE = {
+  npx: new Set(['-c', '--call', ...SHARED_FLAGS_WITH_VALUE]),
+  bunx: SHARED_FLAGS_WITH_VALUE,
+  pnpx: SHARED_FLAGS_WITH_VALUE,
+};
 const FLAGS_WITH_EQ_PREFIX = [
   '--call=',
   '--cache=',
@@ -61,7 +65,7 @@ function checkServerArgs(file, serverName, command, args) {
       pkgSpecs.push(arg.slice('-p='.length));
       continue;
     }
-    if (FLAGS_WITH_VALUE.has(arg)) {
+    if (RUNNER_FLAGS_WITH_VALUE[baseCmd]?.has(arg)) {
       i++;
       continue;
     }
